@@ -4,20 +4,46 @@ import pandas as pd
 
 def preprocess(input_data, scaler, feature_columns):
     """
-    Prepare numerical input for prediction.
-
-    Args:
-        input_data: Dictionary containing feature names and values.
-        scaler: Previously fitted StandardScaler.
-        feature_columns: Original feature order.
-
-    Returns:
-        Scaled numerical features.
+    Prepare user input using the previously fitted scaler.
+    No fitting or training is performed here.
     """
 
-    # TODO: Validate input_data
-    # TODO: Create DataFrame using feature_columns
-    # TODO: Apply scaler.transform()
-    # TODO: Return processed features
+    if not isinstance(input_data, dict):
+        raise TypeError("Input data must be a dictionary.")
 
-    pass
+    missing_columns = [
+        column for column in feature_columns
+        if column not in input_data
+    ]
+
+    if missing_columns:
+        raise ValueError(f"Missing features: {missing_columns}")
+
+    # Preserve the exact feature order used during training
+    input_df = pd.DataFrame(
+        [[input_data[column] for column in feature_columns]],
+        columns=feature_columns
+    )
+
+    # Convert all values to numeric
+    input_df = input_df.apply(pd.to_numeric, errors="raise")
+
+    # Validate input values.
+    if input_df.isnull().values.any():
+        raise ValueError("Input values cannot be empty.")
+
+    if not all(
+        pd.Series(input_df[column]).map(
+            lambda value: float("-inf") < value < float("inf")
+        ).all()
+        for column in feature_columns
+    ):
+        raise ValueError("Input values must be finite numbers.")
+
+    # Apply the saved scaler without fitting it again
+    scaled_data = scaler.transform(input_df)
+
+    return pd.DataFrame(
+        scaled_data,
+        columns=feature_columns
+    )
