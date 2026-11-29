@@ -1,13 +1,11 @@
+
 import joblib
 from pathlib import Path
+
 from .preprocessing import preprocess
 
 MODEL_DIR = (
-<<<<<<< HEAD
-    Path(__file__).resolve().parents[1]
-=======
     Path(__file__).resolve().parents[2]
->>>>>>> b54a7c9c289c815c4eb5fc04e9abac3185fb29f7
     / "Models"
     / "Numerical"
 )

@@ -1,3 +1,4 @@
+
 import pandas as pd
 
 
@@ -45,8 +46,4 @@ def preprocess(input_data, scaler, feature_columns):
     return pd.DataFrame(
         scaled_data,
         columns=feature_columns
-<<<<<<< HEAD
     )
-=======
-    )
->>>>>>> b54a7c9c289c815c4eb5fc04e9abac3185fb29f7
