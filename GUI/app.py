@@ -1,5 +1,9 @@
 import streamlit as st
 from numerical.prediction import load_models, predict
+from text.prediction import (
+    load_models as load_text_models,
+    predict as predict_text
+)
 
 st.set_page_config(
     page_title="ML Prediction System",
@@ -11,11 +15,22 @@ st.set_page_config(
 def get_numerical_models():
     return load_models()
 
+@st.cache_resource
+def get_text_models():
+    return load_text_models()
+
 try:
     models = get_numerical_models()
 except Exception as error:
     st.error(f"Could not load the saved models: {error}")
     st.stop()
+
+try:
+    text_models = get_text_models()
+except Exception as error:
+    st.error(f"Could not load the text models: {error}")
+    st.stop()
+
 st.markdown("""
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
@@ -331,14 +346,68 @@ elif page == "Numerical Regression":
                 )
             except Exception as error:
                 st.error(f"Prediction failed: {error}")
-
 elif page == "Image Classification":
     st.title("🌸 Image Classification")
     st.info(
         "Image classification interface will be added here."
     )
+
 elif page == "Text Sentiment Analysis":
     st.title("💬 Text Sentiment Analysis")
-    st.info(
-        "Text sentiment analysis interface will be added here."
+    st.write(
+        "Enter a movie review to analyze its sentiment "
+        "using different machine learning models."
     )
+    try:
+        with st.form("text_prediction_form"):
+            review = st.text_area(
+                "Enter your review",
+                placeholder="Write your movie review here...",
+                height=180
+            )
+            model_options = {
+                "Logistic Regression": "logistic_regression",
+                "Linear SVM": "linear_svm",
+                "Voting Classifier": "voting_classifier"
+            }
+            model_choice = st.selectbox(
+                "Select Machine Learning Model",
+                list(model_options.keys())
+            )
+            submitted = st.form_submit_button(
+                "Analyze Sentiment",
+                use_container_width=True
+            )
+        if submitted:
+            if not review.strip():
+                st.warning("Please enter a movie review.")
+            else:
+                model_name = model_options[model_choice]
+                result = predict_text(
+                    review,
+                    model_name,
+                    text_models
+                )
+                st.markdown("---")
+                st.markdown(
+                    '<div class="section-heading">'
+                    'Prediction Results</div>',
+                    unsafe_allow_html=True
+                )
+                col1, col2 = st.columns(2)
+                with col1:
+                    st.metric(
+                        label="Predicted Sentiment",
+                        value=result["sentiment"]
+                    )
+                with col2:
+                    st.metric(
+                        label="Selected Model",
+                        value=model_choice
+                    )
+                if result["prediction"] == "positive":
+                    st.success("This review expresses a Positive sentiment! 😊")
+                else:
+                    st.error("This review expresses a Negative sentiment. 😞")
+    except Exception as error:
+        st.error(f"Text prediction failed: {error}")
