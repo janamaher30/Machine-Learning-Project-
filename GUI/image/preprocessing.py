@@ -33,16 +33,15 @@ def extract_color_histogram(image):
     hist_features = []
 
     # R, G, B channel order
-    for channel in range(3):
+    hist, _ = np.histogram(
+    image_array[:, :, channel],
+    bins=32,
+    range=(0, 1)
+    )
 
-        hist, _ = np.histogram(
-            image_array[:, :, channel],
-            bins=32,
-            range=(0, 1),
-            density=True
-        )
+    hist = hist / hist.sum()
 
-        hist_features.extend(hist)
+    hist_features.extend(hist)
 
     return np.array(hist_features, dtype=np.float64)
 
