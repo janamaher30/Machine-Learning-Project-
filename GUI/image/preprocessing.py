@@ -48,7 +48,7 @@ def extract_color_histogram(image):
     return np.array(hist_features, dtype=np.float64)
 
 
-def preprocess(image_input):
+def preprocess(image_input, scaler):
     """
     Prepare an uploaded image for the trained color models.
 
@@ -76,9 +76,6 @@ def preprocess(image_input):
 
     # Reshape for the scaler
     features = features.reshape(1, 96)
-
-    # Load the saved scaler
-    scaler = load_color_scaler()
 
     # Apply the previously fitted scaler only
     processed_features = scaler.transform(features)

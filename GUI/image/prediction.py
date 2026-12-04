@@ -1,5 +1,6 @@
 import joblib
 from pathlib import Path
+import numpy as np
 
 from .preprocessing import preprocess
 
@@ -57,7 +58,7 @@ def predict(image, model_name, models):
     model = models[model_key]
 
     
-    features = preprocess(image)
+    features = preprocess(image, models["scaler"])
 
     
     predicted = model.predict(features)[0]
@@ -65,7 +66,7 @@ def predict(image, model_name, models):
    
     class_names = models["class_names"]
 
-    if isinstance(predicted, (int,)) or str(type(predicted)).find("int") != -1:
+    if isinstance(predicted, (int, np.integer)):
         flower_name = str(class_names[int(predicted)])
     else:
         flower_name = str(predicted)
