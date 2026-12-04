@@ -1,4 +1,3 @@
-
 import joblib
 from pathlib import Path
 
@@ -6,6 +5,17 @@ from .preprocessing import preprocess
 
 
 MODEL_DIR = Path(__file__).resolve().parents[2] / "Models" / "Image"
+
+
+
+MODEL_OPTIONS = {
+    "color knn": ("color_knn", "Color KNN"),
+    "knn": ("color_knn", "Color KNN"),
+    "color logistic regression": ("color_lr", "Color Logistic Regression"),
+    "logistic regression": ("color_lr", "Color Logistic Regression"),
+    "color lr": ("color_lr", "Color Logistic Regression"),
+    "lr": ("color_lr", "Color Logistic Regression"),
+}
 
 
 def load_models():
@@ -34,9 +44,34 @@ def predict(image, model_name, models):
         Dictionary containing model name and prediction.
     """
 
-    # TODO: Call preprocess()
-    # TODO: Select the requested model
-    # TODO: Run model.predict()
-    # TODO: Map predicted class to class name
-    # TODO: Return prediction dictionary
-    pass
+    # Select the requested model
+    key = str(model_name).strip().lower()
+
+    if key not in MODEL_OPTIONS:
+        raise ValueError(
+            f"Unknown model: {model_name}. "
+            "Choose 'Color KNN' or 'Color Logistic Regression'."
+        )
+
+    model_key, display_name = MODEL_OPTIONS[key]
+    model = models[model_key]
+
+    
+    features = preprocess(image)
+
+    
+    predicted = model.predict(features)[0]
+
+   
+    class_names = models["class_names"]
+
+    if isinstance(predicted, (int,)) or str(type(predicted)).find("int") != -1:
+        flower_name = str(class_names[int(predicted)])
+    else:
+        flower_name = str(predicted)
+
+    
+    return {
+        "model": display_name,
+        "prediction": flower_name.capitalize()
+    }
