@@ -37,7 +37,7 @@ used once at the end, and all models use `random_state = 42`.
 
 ### Part C: Text Classification
 
-**Dataset:** [IMDb Movie Reviews](https://www.kaggle.com/datasets/lakshmi25npathi/imdb-dataset-of-50k-movie-reviews)
+**Dataset:** [IMDb Movie Reviews](https://zenodo.org/records/7929635?utm_source=chatgpt.com)
 
 **Classes:** Positive, Negative
 
@@ -110,7 +110,7 @@ Their original sources:
 
 - Part A: [Student Performance](https://www.kaggle.com/datasets/nikhil7280/student-performance-multiple-linear-regression)
 - Part B: [Flowers Recognition](https://www.kaggle.com/datasets/alxmamaev/flowers-recognition)
-- Part C: [IMDb Movie Reviews](https://www.kaggle.com/datasets/lakshmi25npathi/imdb-dataset-of-50k-movie-reviews)
+- Part C: [IMDb Movie Reviews](https://zenodo.org/records/7929635?utm_source=chatgpt.com)
 
 Part B expects five class folders inside `Datasets/Image/flowers/`:
 `daisy`, `dandelion`, `rose`, `sunflower`, `tulip`.
