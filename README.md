@@ -37,7 +37,7 @@ used once at the end, and all models use `random_state = 42`.
 
 ### Part C: Text Classification
 
-**Dataset:** [IMDb Movie Reviews](https://zenodo.org/records/7929635?utm_source=chatgpt.com)
+**Dataset:** [IMDb Movie Reviews](https://zenodo.org/records/7929635)
 
 **Classes:** Positive, Negative
 
@@ -55,23 +55,32 @@ used once at the end, and all models use `random_state = 42`.
 ```text
 Machine-Learning-Project-/
 │
-├── Datasets/
-│   ├── Image/                 flower images, one folder per class
-│   ├── Numerical/             Student_Performance.csv
-│   └── Text/                  IMDB Dataset.csv
+├── DataSets/
+│   ├── Image/
+│   │   ├── flowers/            one folder per class: daisy, dandelion, rose, sunflower, tulip
+│   │   └── Processed/          train / validation / test arrays written by the preprocessing notebook
+│   ├── Numerical/
+│   │   ├── Student_Performance.csv
+│   │   ├── Processed/          train.csv, validation.csv, test.csv, scaler.pkl, outlier_analysis.csv
+│   │   └── plots/              the figures saved by the EDA cells
+│   └── Text/
+│       ├── IMDB Dataset.csv
+│       └── Preprocessed Data/  cleaned_dataset.csv, the TF-IDF matrices, the fitted vectorizer
 │
-├── Models/                    saved by the notebooks: scalers, class names, trained models
+├── Models/                     saved by the notebooks: scalers, class names, trained models
 │   ├── Image/
 │   ├── Numerical/
 │   └── Text/
 │
-├── GUI/                       Streamlit application
+├── GUI/                        Streamlit application
 │   ├── app.py
-│   ├── image/                 prediction.py, preprocessing.py
-│   ├── numerical/
-prediction.py, preprocessing.py
-│   └── text/
-prediction.py, preprocessing.py
+│   ├── image/                  prediction.py, preprocessing.py
+│   ├── numerical/              prediction.py, preprocessing.py
+│   └── text/                   prediction.py, preprocessing.py
+│
+├── TestImages/                 five photographs used for the live demo, one per class
+│
+├── Report&coversheet/          the report and the filled cover sheet
 │
 ├── Part_A_Nummerical_preprocessing.ipynb
 ├── Part_A_Numerical_Models.ipynb
@@ -80,9 +89,11 @@ prediction.py, preprocessing.py
 ├── Part_C_Text_preprocessing.ipynb
 ├── PartC_Text_Models.ipynb
 │
-├── test_models.py             checks that every saved model loads
+├── ML_test_examples.txt        one ready-made input per part, for a quick check in the GUI
+├── test_models.py              checks that every saved model loads
 ├── requirements.txt
 ├── README.md
+├── .gitattributes              Git LFS rule for the processed image arrays
 └── .gitignore
 ```
 
@@ -102,37 +113,40 @@ The datasets are included in the repository, so nothing needs to be downloaded t
 
 | Part | Dataset | Path in the repository |
 |---|---|---|
-| A | Student Performance | `Datasets/Numerical/Student_Performance.csv` |
-| B | Flowers Recognition | `Datasets/Image/flowers/<class>/` |
-| C | IMDb Movie Reviews | `Datasets/Text/IMDB Dataset.csv` |
+| A | Student Performance | `DataSets/Numerical/Student_Performance.csv` |
+| B | Flowers Recognition | `DataSets/Image/flowers/<class>/` |
+| C | IMDb Movie Reviews | `DataSets/Text/IMDB Dataset.csv` |
 
 Their original sources:
 
 - Part A: [Student Performance](https://www.kaggle.com/datasets/nikhil7280/student-performance-multiple-linear-regression)
 - Part B: [Flowers Recognition](https://www.kaggle.com/datasets/alxmamaev/flowers-recognition)
-- Part C: [IMDb Movie Reviews](https://zenodo.org/records/7929635?utm_source=chatgpt.com)
+- Part C: [IMDb Movie Reviews](https://zenodo.org/records/7929635)
 
-Part B expects five class folders inside `Datasets/Image/flowers/`:
+Part B expects five class folders inside `DataSets/Image/flowers/`:
 `daisy`, `dandelion`, `rose`, `sunflower`, `tulip`.
 
+The processed image arrays in `DataSets/Image/Processed/` are stored with Git LFS. A clone with
+git-lfs installed gets the real files; a plain ZIP download leaves small pointer files instead, and
+re-running `Part_B_Image_Preprocessing.ipynb` regenerates them.
 
 ## How to Run
 
-Run every notebook from the repository root, so the relative paths (`Datasets/`, `Models/`) resolve
+Run every notebook from the repository root, so the relative paths (`DataSets/`, `Models/`) resolve
 correctly. Run them in this order, because each models notebook loads the files saved by its
 preprocessing notebook:
 
 1. **Part A** - `Part_A_Nummerical_preprocessing.ipynb`, then `Part_A_Numerical_Models.ipynb`.
-   Creates `Datasets/Numerical/Processed/` and saves the scaler, the feature columns and the trained
+   Creates `DataSets/Numerical/Processed/` and saves the scaler, the feature columns and the trained
    models in `Models/Numerical/`.
 2. **Part B** - `Part_B_Image_Preprocessing.ipynb`, then `PartB_Image_models.ipynb`.
    Reads the flower images, extracts the colour and HOG features and saves them as `.npz` files in
-   `Datasets/Image/Processed/`. The models notebook saves the scaler, the class names and the
+   `DataSets/Image/Processed/`. The models notebook saves the scaler, the class names and the
    trained models in `Models/Image/`.
 3. **Part C** - `Part_C_Text_preprocessing.ipynb`, then `PartC_Text_Models.ipynb`.
    The preprocessing notebook downloads the NLTK stopwords on its first run, so it needs an internet
    connection once. It saves the TF-IDF matrices and the fitted vectorizer in
-   `Datasets/Text/Preprocessed Data/`, and the models notebook saves the trained models in
+   `DataSets/Text/Preprocessed Data/`, and the models notebook saves the trained models in
    `Models/Text/`.
 
 To check that everything was saved correctly, run this from the repository root:
@@ -146,11 +160,16 @@ It loads each saved model and prints `SUCCESS` with the model type, or `ERROR` w
 ## GUI
 
 The GUI reads the saved models from `Models/` and does not retrain anything. Its preprocessing is
-the same as the one used in training.
+the same as the one used in training. It finds `Models/` from the location of its own source files,
+so it can be started from the repository root or from inside `GUI/`:
+
+```bash
+streamlit run GUI/app.py        # from the repository root
+```
 
 ```bash
 cd GUI
-streamlit run app.py
+streamlit run app.py            # or from inside GUI/
 ```
 
 Streamlit prints a local address (usually http://localhost:8501); open it in a browser. The app has
@@ -160,6 +179,15 @@ type a review for Part C.
 Part B's GUI uses the colour features. The HOG models are reported in the models notebook but are
 not saved, so the app does not use them.
 
+### Demo images
+
+`TestImages/` holds one photograph per class for the live demo. On these five, the colour KNN
+returns the correct class for all five and the colour Logistic Regression for four (it reads the
+sunflower as a daisy). These photographs are easier than the test split, where both colour models
+sit near 0.50 accuracy; see Section 3.4 of the report.
+
+`ML_test_examples.txt` has one ready-made input per part to paste into the GUI.
+
 ## Tools & Technologies
 
 - Python
@@ -168,6 +196,7 @@ not saved, so the app does not use them.
 - Scikit-learn, SciPy, scikit-image
 - NLTK
 - Streamlit
+- Git LFS for the processed image arrays
 
 ## Team Collaboration
 
