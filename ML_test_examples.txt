@@ -1,0 +1,38 @@
+ML project - examples to paste during the discussion
+====================================================
+
+PART A - Numerical (type these five values in the GUI, one row at a time)
+
+Row 1 (expected about 24)
+Hours Studied: 1
+Previous Scores: 49
+Extracurricular Activities: Yes
+Sleep Hours: 9
+Sample Question Papers Practiced: 9
+
+Row 2 (expected about 55)
+Hours Studied: 3
+Previous Scores: 74
+Extracurricular Activities: Yes
+Sleep Hours: 8
+Sample Question Papers Practiced: 4
+
+Row 3 (expected about 86)
+Hours Studied: 6
+Previous Scores: 99
+Extracurricular Activities: No
+Sleep Hours: 4
+Sample Question Papers Practiced: 2.
+
+PART C - Text (paste one review at a time)
+Positive 1
+This film was a joy from start to finish. The acting was warm and the story
+kept me interested the whole way through.
+
+Positive 2
+A wonderful movie with beautiful photography and a soundtrack I have been
+humming all week.
+
+Negative 1
+Painfully slow and badly written. I kept checking how much time was left, and
+the ending made no sense at all.

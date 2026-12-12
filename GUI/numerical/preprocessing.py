@@ -18,17 +18,11 @@ def preprocess(input_data, scaler, feature_columns):
 
     if missing_columns:
         raise ValueError(f"Missing features: {missing_columns}")
-
-    # Preserve the exact feature order used during training
     input_df = pd.DataFrame(
         [[input_data[column] for column in feature_columns]],
         columns=feature_columns
     )
-
-    # Convert all values to numeric
     input_df = input_df.apply(pd.to_numeric, errors="raise")
-
-    # Validate input values.
     if input_df.isnull().values.any():
         raise ValueError("Input values cannot be empty.")
 
@@ -39,8 +33,6 @@ def preprocess(input_data, scaler, feature_columns):
         for column in feature_columns
     ):
         raise ValueError("Input values must be finite numbers.")
-
-    # Apply the saved scaler without fitting it again
     scaled_data = scaler.transform(input_df)
 
     return pd.DataFrame(

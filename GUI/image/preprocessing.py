@@ -3,7 +3,6 @@ from pathlib import Path
 import joblib
 import numpy as np
 from PIL import Image
-# Project root directory
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 SCALER_PATH = PROJECT_ROOT / "Models" / "Image" / "color_scaler.pkl"
 
@@ -23,7 +22,6 @@ def extract_color_histogram(image):
     """
     image_array = np.asarray(image, dtype=np.float32) / 255.0
     hist_features = []
-    # R, G, B channel order
     for channel in range(3):
         hist, _ = np.histogram(
             image_array[:, :, channel],
@@ -42,20 +40,14 @@ def preprocess(image_input, scaler):
     """
     if image_input is None:
         raise ValueError("Please upload an image.")
-    # Accept an image path or an already opened PIL image
     if isinstance(image_input, Image.Image):
         image = image_input.copy()
     else:
         image = Image.open(image_input)
-    # Convert to RGB
     image = image.convert("RGB")
-    # Resize to 128 x 128, the size used in the notebook
     image = image.resize((128, 128))
-    # Extract 96 histogram features
     features = extract_color_histogram(image)
-    # Reshape for the scaler
     features = features.reshape(1, 96)
-    # Apply the previously fitted scaler only
     processed_features = scaler.transform(features)
     return processed_features
 
@@ -72,7 +64,6 @@ def preprocess_raw(image_input):
     else:
         image = Image.open(image_input)
     image = image.convert("RGB")
-    # Same size as preprocess, so both models see the same image
     image = image.resize((128, 128))
     features = extract_color_histogram(image)
     return features.reshape(1, 96)

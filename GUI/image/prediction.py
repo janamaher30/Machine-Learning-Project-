@@ -38,8 +38,6 @@ def predict(image, model_name, models):
         )
     model_key, display_name = MODEL_OPTIONS[key]
     model = models[model_key]
-    # The KNN was trained on the raw histograms with the canberra distance,
-    # the Logistic Regression on the scaled histograms.
     if model_key == "color_knn":
         features = preprocess_raw(image)
     else:
