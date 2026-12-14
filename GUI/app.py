@@ -18,7 +18,6 @@ from image.prediction import (
 
 st.set_page_config(
     page_title="ML Prediction System",
-    page_icon="🤖",
     layout="wide"
 )
 
@@ -173,11 +172,6 @@ st.markdown("""
         box-shadow: 0 10px 25px rgba(155, 126, 222, 0.12);
     }
 
-    .card-icon {
-        font-size: 30px;
-        margin-bottom: 18px;
-    }
-
     .feature-card h3 {
         font-family: 'Space Grotesk', sans-serif;
         font-size: 20px;
@@ -257,7 +251,6 @@ if page == "Home":
     with col1:
         st.markdown("""
         <div class="feature-card">
-            <div class="card-icon">📊</div>
             <h3>Numerical Regression</h3>
             <p>
                 Predict student performance using numerical features and trained regression models.
@@ -267,7 +260,6 @@ if page == "Home":
     with col2:
         st.markdown("""
         <div class="feature-card">
-            <div class="card-icon">🌸</div>
             <h3>Image Classification</h3>
             <p>
                 Upload flower images and classify them into five different categories using machine learning models.
@@ -277,7 +269,6 @@ if page == "Home":
     with col3:
         st.markdown("""
         <div class="feature-card">
-            <div class="card-icon">💬</div>
             <h3>Text Sentiment Analysis</h3>
             <p>
                 Analyze movie reviews and identify whether
@@ -287,7 +278,7 @@ if page == "Home":
         """, unsafe_allow_html=True)
 
 elif page == "Numerical Regression":
-    st.title("📊 Numerical Regression")
+    st.title("Numerical Regression")
     st.write(
         "Enter the student's information to predict "
         "their Performance Index."
@@ -406,7 +397,7 @@ elif page == "Numerical Regression":
                 )
 
 elif page == "Image Classification":
-    st.title("🌸 Image Classification")
+    st.title("Image Classification")
     st.write(
         "Upload a flower image to classify it into one "
         "of five flower categories."
@@ -463,7 +454,7 @@ elif page == "Image Classification":
                             value=model_choice
                         )
                     st.success(
-                        "Image classified successfully! 🌸"
+                        "Image classified successfully!"
                     )
                 except Exception as error:
                     st.error(
@@ -474,7 +465,7 @@ elif page == "Image Classification":
                 f"Could not open the uploaded image: {error}"
             )
 elif page == "Text Sentiment Analysis":
-    st.title("💬 Text Sentiment Analysis")
+    st.title("Text Sentiment Analysis")
     st.write(
         "Enter a movie review to analyze its sentiment "
         "using different machine learning models."
@@ -532,12 +523,12 @@ elif page == "Text Sentiment Analysis":
                 if result["prediction"] == "positive":
                     st.success(
                         "This review expresses a Positive "
-                        "sentiment! 😊"
+                        "sentiment!"
                     )
                 else:
                     st.error(
                         "This review expresses a Negative "
-                        "sentiment. 😞"
+                        "sentiment."
                     )
             except Exception as error:
                 st.error(
